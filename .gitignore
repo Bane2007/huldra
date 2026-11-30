@@ -1,0 +1,6 @@
+.godot/
+*.exe
+shots/
+*.avi
+*.mp4
+export/

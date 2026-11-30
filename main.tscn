@@ -1,0 +1,83 @@
+[gd_scene load_steps=5 format=3 uid="uid://d3m4m0u7b1"]
+
+[ext_resource type="Script" path="res://DialogueSystem.gd" id="1_a2b3c"]
+[ext_resource type="Script" path="res://LevelGen.gd" id="2_lvl"]
+[ext_resource type="Script" path="res://Player.gd" id="3_plr"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.06, 0.02, 0.02, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.15, 0.05, 0.05, 1)
+fog_enabled = true
+fog_light_color = Color(0.06, 0.02, 0.02, 1)
+fog_density = 0.05
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="LevelGen" type="Node3D" parent="."]
+script = ExtResource("2_lvl")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 5)
+script = ExtResource("3_plr")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Player/Camera3D"]
+light_color = Color(0.9, 0.6, 0.6, 1)
+light_energy = 1.2
+omni_range = 30.0
+shadow_enabled = true
+
+[node name="DialogueCanvas" type="CanvasLayer" parent="."]
+script = ExtResource("1_a2b3c")
+
+[node name="Background" type="ColorRect" parent="DialogueCanvas"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 0.882353)
+
+[node name="NameLabel" type="Label" parent="DialogueCanvas/Background"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 160.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 10
+text = "[NAME]"
+
+[node name="TextLabel" type="Label" parent="DialogueCanvas/Background"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 20.0
+offset_right = 418.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 8
+text = "Dialogue text goes here..."
+autowrap_mode = 3
+
+[node name="PromptLabel" type="Label" parent="DialogueCanvas/Background"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "▼"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="DialogueCanvas"]
